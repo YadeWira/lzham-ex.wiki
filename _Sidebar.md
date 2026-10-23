@@ -4,6 +4,7 @@
 * [[Building]]
 * [[Platform support]]
 * [[Migrating from upstream]]
+* [[Format reference]]
 * [[Release notes 1.0.1]]
 * [[Upstream triage]]
 
