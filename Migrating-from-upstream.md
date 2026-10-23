@@ -54,6 +54,10 @@ The alpha line changed the format before v1.0 and a LZHAM stream carries no vers
 a decoder cannot detect an alpha stream and fall back: any legacy support would have to be requested
 explicitly by the caller. Upstream already warned about this in its v1.0 release notes.
 
+The exact bitstream differences between the two formats (two configuration bits before the first block, the
+table update schedule, the model contexts and polar codes) and the cost of a decoder-only legacy mode are
+documented in [`docs/legacy-0x1008.md`](https://github.com/YadeWira/lzham-ex/blob/master/docs/legacy-0x1008.md).
+
 ## Platform macros
 
 If you have out-of-tree code that sniffs the target, the new supported way is:
