@@ -41,6 +41,19 @@ Linking `-llzhamdll` and `-llzhamlib` keeps working, as do the `lzham_x86.dll` /
    fit in its internal 32-bit buffers (issue #19). Inputs up to `0xFFFFFFFF` bytes are accepted; the *output*
    must fit in 4 GB.
 
+## Bitstream compatibility
+
+| Writer | Reader 1.0.1 | Notes |
+|---|---|---|
+| LZHAM v1.x (0x1010) | yes | this fork, upstream 1.0, and every supported architecture |
+| pre-1.0 alpha (0x1008, `lzham_polar_codes.cpp`) | **no** | different entropy coder; also the reverse direction fails |
+| zlib / deflate | no | LZHAM is not a deflate implementation, despite the `lzham_z_*` API |
+
+The alpha line changed the format before v1.0 and a LZHAM stream carries no version marker
+(`send_configuration()` is a no-op, and the wrapper header only encodes method 14 and the dictionary size), so
+a decoder cannot detect an alpha stream and fall back: any legacy support would have to be requested
+explicitly by the caller. Upstream already warned about this in its v1.0 release notes.
+
 ## Platform macros
 
 If you have out-of-tree code that sniffs the target, the new supported way is:
