@@ -13,6 +13,14 @@ is still in the repository but is not maintained.
 
 The import library and Debug variants keep the historical names (`lzham_x64.lib`, `lzham_x64D.dll`, ...).
 
+## Requirements
+
+* CMake 3.15 or newer.
+* A C++98/C++03 compiler: GCC, Clang or MSVC (2019/2022).
+* **`-fno-strict-aliasing` is mandatory with GCC and Clang.** The codec type-puns in several places. The CMake
+  build adds the flag for you; if you compile the sources in-tree instead (the way zpaq-std vendors its LZHAM
+  block decoder), you must pass it yourself. MSVC does not need it.
+
 ## Native builds
 
 ```sh
