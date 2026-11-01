@@ -110,6 +110,13 @@ cmake --install build --prefix /usr/local
 A project that links **`lzham::lzham_static`** must enable the CXX language in `project()` even if its own
 code is C, because the static library contains C++ code and CMake has to add the C++ runtime to the link line.
 
+## Compression threading
+
+`lzham_compress_memory()` caps the helper threads at the number of blocks the input needs, so a single 4 KB
+buffer does not start a 63-thread pool. Inputs with 64 or more blocks behave as before. For reproducible
+output use `m_max_helper_threads = 0` (or `LZHAM_COMP_FLAG_DETERMINISTIC_PARSING`), which also gives the best
+ratio.
+
 ## Tests
 
 * `lzham_roundtrip` - the public API over six buffer sizes, four data patterns and three levels, plus the

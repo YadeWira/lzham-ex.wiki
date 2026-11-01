@@ -7,7 +7,7 @@ Geldreich. Upstream has had no commits since January 2022 and never published a 
 codec building and tested on every current platform **without changing the bitstream or the C ABI**.
 
 * Code: <https://github.com/YadeWira/lzham-ex>
-* Latest release: [v1.0.2](https://github.com/YadeWira/lzham-ex/releases/tag/v1.0.2)
+* Latest release: [v1.1.0](https://github.com/YadeWira/lzham-ex/releases/tag/v1.1.0)
 * License: public domain (see `LICENSE`)
 
 ## Support matrix

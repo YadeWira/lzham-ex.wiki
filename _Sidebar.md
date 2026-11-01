@@ -6,6 +6,7 @@
 * [[Migrating from upstream]]
 * [[Format reference]]
 * [[Downstream]]
+* [[Release notes 1.1.0]]
 * [[Release notes 1.0.2]]
 * [[Release notes 1.0.1]]
 * [[Upstream triage]]
