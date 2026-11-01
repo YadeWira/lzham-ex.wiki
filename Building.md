@@ -56,19 +56,34 @@ cmake -S . -B build-arm64 -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_CROSSCOMPILING_EMULATOR="qemu-aarch64;-L;/usr/aarch64-linux-gnu"
 ```
 
-ARMv7 is the same with `arm-linux-gnueabihf-*` and `qemu-arm`.
 The `BUILD_X64` option of the old build system is gone and ignored with a deprecation message.
+
+## Windows XP
+
+XP is 32-bit only and needs a toolchain that can target it; the supported route is MinGW-w64:
+
+```sh
+cmake -S . -B build-xp -DCMAKE_SYSTEM_NAME=Windows \
+      -DCMAKE_C_COMPILER=i686-w64-mingw32-gcc \
+      -DCMAKE_CXX_COMPILER=i686-w64-mingw32-g++ \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DLZHAM_TARGET_WINDOWS_XP=ON
+cmake --build build-xp --parallel
+```
+
+The option sets `_WIN32_WINNT=0x0501` and refuses 64-bit configurations. The binaries import only
+`KERNEL32.dll` and `msvcrt.dll`, so they load on an XP SP3 install. CI builds this configuration and checks the
+subsystem version and imports on every commit.
 
 ## macOS notes
 
 ```sh
-# Universal binary
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-      -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64" \
+      -DCMAKE_OSX_ARCHITECTURES=arm64 \
       -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
 ```
 
-`CMAKE_OSX_DEPLOYMENT_TARGET` must be 11.0 or newer for arm64 slices; x86_64 alone works back to 10.13.
+macOS is supported on arm64 only (Intel macOS builds are not tested).
 
 ## Options
 
@@ -79,6 +94,7 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
 | `LZHAM_BUILD_TESTS` | ON | Build `lzhamtest` and the CTest tests |
 | `LZHAM_ENABLE_MULTITHREADING` | ON | Win32 threads / pthreads backend. OFF builds the ANSI C/C++ fallback (no threads, no atomics, slower) |
 | `LZHAM_INSTALL` | ON | Generate install rules, CMake package and `lzham.pc` |
+| `LZHAM_TARGET_WINDOWS_XP` | OFF | Target Windows XP SP3 (32-bit only): sets `_WIN32_WINNT=0x0501` |
 
 ## Installing and consuming
 

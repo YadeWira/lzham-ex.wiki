@@ -14,9 +14,13 @@ codec building and tested on every current platform **without changing the bitst
 
 | OS | Architectures | Compilers | Verification |
 |---|---|---|---|
-| Linux | x86, x64, ARMv7, ARM64 | GCC, Clang | CI (ARM under QEMU) + local |
+| Linux | x86, x64, ARM64 | GCC, Clang | CI (ARM64 under QEMU) + local |
 | Windows | x86, x64 (Windows 7 or newer) | MSVC 2019/2022, MinGW-w64 | CI + real Windows 7 SP1 / Windows 10 VMs |
-| macOS | x86_64, arm64, universal | Apple Clang | CI |
+| Windows XP SP3 | x86 | MinGW-w64 (32-bit) | `LZHAM_TARGET_WINDOWS_XP`, checked in CI and on an XP VM |
+| macOS | arm64 | Apple Clang | CI |
+
+32-bit ARM (ARMv7) and Intel macOS are not supported: an ARMv7 build still compiles but falls back to the
+ANSI path (no multithreaded compression), and macOS is only tested on arm64.
 
 ## Compatibility guarantees
 
