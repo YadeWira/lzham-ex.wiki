@@ -10,6 +10,7 @@
 * [[Format reference]]
 * [[Known problems]]
 * [[Downstream]]
+* [[Release notes 1.1.1]]
 * [[Release notes 1.1.0]]
 * [[Release notes 1.0.2]]
 * [[Release notes 1.0.1]]
