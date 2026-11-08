@@ -1,10 +1,14 @@
 **LZHAM (lzham-ex)**
 
 * [[Home]]
+* [[About]]
 * [[Building]]
+* [[API]]
+* [[Tools]]
 * [[Platform support]]
 * [[Migrating from upstream]]
 * [[Format reference]]
+* [[Known problems]]
 * [[Downstream]]
 * [[Release notes 1.1.0]]
 * [[Release notes 1.0.2]]

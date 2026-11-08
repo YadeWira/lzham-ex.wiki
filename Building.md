@@ -17,9 +17,11 @@ The import library and Debug variants keep the historical names (`lzham_x64.lib`
 
 * CMake 3.15 or newer.
 * A C++98/C++03 compiler: GCC, Clang or MSVC (2019/2022).
-* **`-fno-strict-aliasing` is mandatory with GCC and Clang.** The codec type-puns in several places. The CMake
-  build adds the flag for you; if you compile the sources in-tree instead (the way zpaq-std vendors its LZHAM
-  block decoder), you must pass it yourself. MSVC does not need it.
+* **`-fno-strict-aliasing` is mandatory with GCC and Clang.** The codec type-puns in several places, and it is
+  not developed or tested with strict aliasing enabled: see <https://lkml.org/lkml/2003/2/26/158> and
+  <http://stackoverflow.com/questions/2958633/gcc-strict-aliasing-and-horror-stories>. The CMake build adds the
+  flag for you; if you compile the sources in-tree instead (the way zpaq-std vendors its LZHAM block decoder),
+  you must pass it yourself. MSVC does not need it (strict aliasing is off by default).
 
 ## Native builds
 
@@ -116,6 +118,15 @@ code is C, because the static library contains C++ code and CMake has to add the
 buffer does not start a 63-thread pool. Inputs with 64 or more blocks behave as before. For reproducible
 output use `m_max_helper_threads = 0` (or `LZHAM_COMP_FLAG_DETERMINISTIC_PARSING`), which also gives the best
 ratio.
+
+## ANSI C/C++ builds
+
+LZHAM can be compiled as plain ANSI C/C++: define `LZHAM_ANSI_CPLUSPLUS` (see `lzhamdecomp/lzham_core.h`) and
+every platform-specific feature (unaligned loads, threading, atomic operations) is disabled. That keeps the
+codec correct everywhere, but the compressor no longer uses threads or atomics and is considerably slower: the
+compressor was designed from the ground up to be multithreaded. The CMake option
+`LZHAM_ENABLE_MULTITHREADING=OFF` sets the macro for you. This is also the path a 32-bit ARM (ARMv7) build takes,
+since ARMv7 is not a supported target.
 
 ## Tests
 
