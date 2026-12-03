@@ -1,5 +1,7 @@
 # Release notes - 1.1.0 (2026-11-01)
 
+Summary and the full table: [Releases](Releases).
+
 ### Added
 
 - **Windows XP SP3 (x86) support** through the `LZHAM_TARGET_WINDOWS_XP` CMake option (or by compiling with

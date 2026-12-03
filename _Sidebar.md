@@ -1,20 +1,27 @@
-**LZHAM (lzham-ex)**
+**lzham-ex**
 
-* [[Home]]
-* [[About]]
-* [[Building]]
-* [[API]]
-* [[Tools]]
-* [[Platform support]]
-* [[Migrating from upstream]]
-* [[Format reference]]
-* [[Known problems]]
-* [[Downstream]]
-* [[Release notes 1.1.1]]
-* [[Release notes 1.1.0]]
-* [[Release notes 1.0.2]]
-* [[Release notes 1.0.1]]
-* [[Upstream triage]]
+* [Home](Home)
+* [Installing](Installing)
+* [Using lzham](Using-lzham)
+* [Compression levels](Compression-levels)
+* [Compatibility and format](Compatibility-and-format)
+* [Benchmarks](Benchmarks)
+* [Safety and robustness](Safety-and-robustness)
+* [Library API](Library-API)
+* [Platforms](Platforms)
+* [Building](Building)
+* [Testing](Testing)
+* [Source layout](Source-layout)
+* [Releases](Releases)
+* [FAQ](FAQ)
+
+Optional:
+
+* [About LZHAM](About)
+* [Known problems](Known-problems)
+* [Downstream](Downstream)
+* [Migrating from upstream](Migrating-from-upstream)
+* [Upstream triage](Upstream-triage)
 
 External:
 

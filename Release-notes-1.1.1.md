@@ -1,5 +1,7 @@
 # Release notes - 1.1.1 (2026-11-08)
 
+Summary and the full table: [Releases](Releases).
+
 ### Fixed
 
 - **Corrupt streams could make the buffered decompressor read uninitialised memory and copy with overlapping

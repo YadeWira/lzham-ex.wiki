@@ -1,5 +1,7 @@
 # Release notes - 1.0.2 (2026-10-23)
 
+Summary and the full table: [Releases](Releases).
+
 ### Added
 
 - `tools/lzham_ref.py`: self-contained reference decoder for LZHAM 1.0 streams. It documents the format

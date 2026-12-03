@@ -1,5 +1,7 @@
 # Release notes - 1.0.1 (2026-10-23)
 
+Summary and the full table: [Releases](Releases).
+
 First maintained release. The version continues the upstream lineage instead of restarting at 1.0.0: the
 codec declares `LZHAM_DLL_VERSION` = 0x1010 (1.0.1), and upstream's frozen bitstream is "v1.0". Upstream
 (`richgel999/lzham_codec`) had no commits since January 2022 and never published a release.

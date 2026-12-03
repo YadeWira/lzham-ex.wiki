@@ -1,43 +1,69 @@
-# LZHAM (lzham-ex)
+# lzham-ex
 
-**Lossless data compression codec with LZMA-like ratios and 1.5x-8x faster decompression.**
+lzham-ex is a maintained line of LZHAM, Richard Geldreich's lossless codec: compression ratios close to
+LZMA's, with 1.5x-8x faster decompression. The bitstream and the C ABI are frozen at `0x1010`.
 
-This is the maintained continuation of [LZHAM](https://github.com/richgel999/lzham_codec) by Richard
-Geldreich. Upstream has had no commits since January 2022 and never published a release; this fork keeps the
-codec building and tested on every current platform **without changing the bitstream or the C ABI**.
+| Set (lzham-ex 1.1.1, dict 2^26) | Original | Compressed | Ratio | Compress | Decompress |
+|---|---:|---:|---:|---:|---:|
+| Silesia, level 4 | 211,938,580 | 50,715,244 | 23.93% | 0.81 MB/s | 134 MB/s |
+| Silesia, level 1 | 211,938,580 | 54,406,865 | 25.67% | 1.29 MB/s | 133 MB/s |
 
-* Code: <https://github.com/YadeWira/lzham-ex>
-* Latest release: [v1.1.1](https://github.com/YadeWira/lzham-ex/releases/tag/v1.1.1)
-* License: public domain (see `LICENSE`)
+Numbers: Intel Xeon E5-2697A v4 @ 2.60 GHz, Linux x86_64, GCC 14.2.0, single-threaded, deterministic
+parsing, measured 2026-12-02. Method and the per-file table: [Benchmarks](Benchmarks).
 
-## Support matrix
+## What it guarantees
 
-| OS | Architectures | Compilers | Verification |
-|---|---|---|---|
-| Linux | x86, x64, ARM64 | GCC, Clang | CI (ARM64 under QEMU) + local |
-| Windows | x86, x64 (Windows 7 or newer) | MSVC 2019/2022, MinGW-w64 | CI + real Windows 7 SP1 / Windows 10 VMs |
-| Windows XP SP3 | x86 | MinGW-w64 (32-bit) | `LZHAM_TARGET_WINDOWS_XP`, checked in CI and on an XP VM |
-| macOS | arm64 | Apple Clang | CI |
-
-32-bit ARM (ARMv7) and Intel macOS are not supported: an ARMv7 build still compiles but falls back to the
-ANSI path (no multithreaded compression), and macOS is only tested on arm64.
-
-## Compatibility guarantees
-
-* `lzham_get_version()` returns `0x1010`, unchanged.
-* The bitstream format is frozen: a stream written by any supported build is readable by all the others
-  (x86, x64, ARMv7, ARM64) and by upstream LZHAM v1.x.
-* Symbol names, public structs and calling conventions are unchanged: this fork only adds.
+- **Every stream any 1.x version wrote still decodes**, on every supported architecture and by upstream
+  LZHAM 1.0. The pre-1.0 alpha format (`0x1008`) is incompatible in both directions.
+- **Damaged input is rejected, not trusted.** Match distances are validated and the decoder does not read
+  out of bounds; the Adler-32 is checked when the caller enables
+  `LZHAM_DECOMP_FLAG_COMPUTE_ADLER32` (`lzhamtest d` does by default). It does not repair or authenticate
+  streams.
+- **Reproducible with deterministic settings.** `-e` and/or `-t0` fix the output; with helper threads and
+  no `-e`, the bytes can vary between runs (the stream is always valid).
 
 ## Quick start
 
 ```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j
-ctest --test-dir build --output-on-failure
+lzhamtest c file file.lz
+lzhamtest d file.lz file
 ```
 
-Then consume it with `find_package(lzham)` and link `lzham::lzham` (shared) or `lzham::lzham_static`, or use
-`-llzhamdll` / `pkg-config lzham`.
+Build from source with CMake; see [Installing](Installing). The unified `lzham` front-end
+(`a`, `x`, `t`, `list`, `info`, `bench`, `selftest`) is planned for the next release.
 
-Continue with [[Building]], [[Platform support]], [[Migrating from upstream]] and [[Release notes 1.0.1]].
+## The c-ex family
+
+lzham-ex follows the c-ex standard for README, wiki and command line, shared with:
+
+| Project | Upstream | Kind |
+|---|---|---|
+| [bcm-ex](https://github.com/YadeWira/bcm-ex) | BCM (Ilya Muravyov) | BWT + context mixing |
+| heatshrink-ex | heatshrink | LZSS for embedded systems |
+| lizard-ex | Lizard | LZ77 + Huffman |
+| lz5-ex | LZ5 | LZ77 |
+| lzham-ex | LZHAM | LZ77 + adaptive Huffman |
+| lzfse-ex | LZFSE (Apple) | LZ77 + finite state entropy |
+| ultra-fast-lzma2 | fast-lzma2 | LZMA2 library |
+| FreeArc-ex | FreeArc | archiver |
+
+## Pages
+
+| Page | What it covers |
+|---|---|
+| [Installing](Installing) | release archive, checksums, build and install |
+| [Using lzham](Using-lzham) | every option, the `LZH0` container, raw streams, exit codes |
+| [Compression levels](Compression-levels) | levels 0-4, dictionary, table rate, memory |
+| [Compatibility and format](Compatibility-and-format) | what reads what, and the stream layout |
+| [Benchmarks](Benchmarks) | ratio and speed, method, per-file table |
+| [Safety and robustness](Safety-and-robustness) | fuzzing, sanitizers, damaged input, limits |
+| [Library API](Library-API) | memory and streaming APIs, threading, errors |
+| [Platforms](Platforms) | what is built and tested where |
+| [Building](Building) | native and cross builds, Windows XP, options, install |
+| [Testing](Testing) | the five CTest tests, fuzzers, sanitizers |
+| [Source layout](Source-layout) | what each file does |
+| [Releases](Releases) | every version in one line, tarballs and hashes |
+| [FAQ](FAQ) | short answers, and where to report a bug |
+
+Optional: [About LZHAM](About), [Known problems](Known-problems), [Downstream](Downstream),
+[Migrating from upstream](Migrating-from-upstream), [Upstream triage](Upstream-triage).

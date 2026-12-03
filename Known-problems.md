@@ -1,5 +1,8 @@
 # Known problems
 
+This page collects upstream's known limitations. The fork's format and compatibility guarantees are in
+[Compatibility and format](Compatibility-and-format).
+
 LZHAM's decompressor is like a drag racer: it needs time to get up to speed. The codec is not intended or
 optimized for "small" blocks of data (less than ~10,000 bytes of *compressed* data on desktops, or around
 1,000-5,000 on iOS). If your use case is calling the codec over and over with tiny blocks, LZMA, LZ4 or Deflate

@@ -35,6 +35,8 @@ completely opposite ends of the spectrum:
 
 ## 10 GB benchmark
 
+These are upstream's numbers; the fork's measured Silesia ratio and speed are in [Benchmarks](Benchmarks).
+
 Results with 7zip-LZHAM 9.38 32-bit (64 MB dictionary) on
 [Matt Mahoney's 10 GB benchmark](http://mattmahoney.net/dc/10gb.html):
 
